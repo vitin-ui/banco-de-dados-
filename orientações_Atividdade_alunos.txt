@@ -1,0 +1,133 @@
+Exemplo de uma aplicação em  PHP
+
+1.Apresentação
+2.Servidor WEB e arquivos PHP
+3.Preparar o Banco de dados
+
+1.Apresentação.
+CRUD: u CRUD é uma forma de dizermos que uma aplicação, cria,consulta, altera e exclui dados:
+É o acrônimo de Create,Read,Update,Delete.
+
+2.Servidor WEB
+Baixar os arquivos do Teams, e colar na pasta Nova chamada CRUD
+md C:\xampp\xampp\htdocs\crud
+cd C:\xampp\xampp\htdocs\crud
+
+
+Iniciar o XAMPP 
+Não esqueça de dar (START), nos serviços
+
+APACHE
+MYSQL
+
+
+3.Banco de dados
+
+para carregar o site/abrir o navegador
+e digitar na URL:  localhost/crud
+
+
+--Para o Banco de dados rodar o script
+
+
+Acessar o CMD (clique em tecla Windows + R)
+
+---na tela (preta de prompt)
+---digitar 
+CD C:\XAMMP\MYSQL\BIN
+--- para entrar no banco
+MYSQL -U ROOT
+
+
+
+CREATE DATABASE CRUD;
+USE CRUD;
+create table contatos (id INT AUTO_INCREMENT NOT NULL PRIMARY KEY, nome VARCHAR(30), email VARCHAR(30), celular  varchar(20));
+
+
+
+
+
+
+
+
+
+
+
+
+
+Pedro/ Vitor Cruz/Mayli/Vinicius
+CREATE DATABASE CRUD;
+USE CRUD;
+create table contatos (id INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+ nome VARCHAR(30),
+ email VARCHAR(30),
+ profissao VARCHAR(20),
+ bairro  varchar(15));
+
+
+
+André/Pietro/Matheus 
+CREATE DATABASE CRUD;
+USE CRUD;
+create table alunos (id INT AUTO_INCREMENT
+ NOT NULL PRIMARY KEY,
+ nome VARCHAR(30),
+ materia VARCHAR(30),
+ nota1 INT 
+ nota2 INT
+ nota3 INT);
+
+ 
+
+Tiphani/Diolina
+CREATE DATABASE CRUD;
+USE CRUD;
+create table funcionario (id INT AUTO_INCREMENT
+ NOT NULL PRIMARY KEY,
+ funcionario VARCHAR(30),
+ cargo VARCHAR(30),
+ qtde_horas  INT,
+ vlr_horas FLOAT(6.2));
+
+
+
+Rafael
+CREATE DATABASE CRUD;
+USE CRUD;
+create table loja (id INT AUTO_INCREMENT
+ NOT NULL PRIMARY KEY,
+ Produto VARCHAR(30),
+ tipo VARCHAR(30),
+ icms  FLOAT(6.2),
+ qtde INT,
+ Vlr_unitario FLOAT(6.2));
+
+
+Luiza / Rafaela / Vitor Souza
+CREATE DATABASE CRUD;
+USE CRUD;
+create table Academia (id INT AUTO_INCREMENT
+ NOT NULL PRIMARY KEY,
+Nome VARCHAR(30),
+idade VARCHAR(30),
+peso   FLOAT(5.2),
+altura FLOAT(5.2),
+Objetivo VARCHAR(20));
+
+
+
+
+
+Criar repositório no GIT
+
+Datas Entrega
+Entregas 04/12/26
+
+
+Entrega 09/12/26
+
+
+
+
+

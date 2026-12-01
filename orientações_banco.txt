@@ -1,0 +1,52 @@
+Exemplo de uma aplicação em  PHP
+
+1.Apresentação
+2.Servidor WEB e arquivos PHP
+3.Preparar o Banco de dados
+
+1.Apresentação.
+CRUD: u CRUD é uma forma de dizermos que uma aplicação, cria,consulta, altera e exclui dados:
+É o acrônimo de Create,Read,Update,Delete.
+
+2.Servidor WEB
+cd C:\xampp\htdocs\crud
+
+
+Iniciar o XAMPP 
+Não esqueça de dar (START), nos serviços
+
+APACHE
+MYSQL
+
+
+3.Banco de dados
+
+para carregar o site/abrir o navegador
+e digitar na URL:  localhost/crud
+
+
+--Para o Banco de dados rodar o script
+
+
+Acessar o CMD (clique em tecla Windows + R)
+
+---na tela (preta de prompt)
+---digitar 
+CD C:\XAMMP\MYSQL\BIN
+--- para entrar no banco
+MYSQL -U ROOT
+
+
+
+CREATE DATABASE CRUD;
+USE CRUD;
+create table contatos (id INT AUTO_INCREMENT NOT NULL PRIMARY KEY, nome VARCHAR(30), email VARCHAR(30), celular  varchar(20));
+
+
+
+
+
+
+
+
+
