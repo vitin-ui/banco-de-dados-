@@ -1,5 +1,4 @@
 <?php
-require(conexao.php);
 /**
  * Projeto de aplicação CRUD utilizando PDO - Agenda de Contatos
  *
@@ -11,15 +10,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $id = (isset($_POST["id"]) && $_POST["id"] != null) ? $_POST["id"] : "";
     $nome = (isset($_POST["nome"]) && $_POST["nome"] != null) ? $_POST["nome"] : "";
     $email = (isset($_POST["email"]) && $_POST["email"] != null) ? $_POST["email"] : "";
-    $celular = (isset($_POST["celular"]) && $_POST["celular"] != null) ? $_POST["celular"] : NULL;
+$profissao = (isset($_POST["profissao"]) && $_POST["profissao"] != null) ? $_POST["profissao"] : "";
+ $bairro = (isset($_POST["bairro"]) && $_POST["bairro"] != null) ? $_POST["bairro"] : "";
 } else if (!isset($id)) {
-    // Se não se não foi setado nenhum valor para variável $id
-    $id = (isset($_GET["id"]) && $_GET["id"] != null) ? $_GET["id"] : "";
-    $nome = NULL;
-    $email = NULL;
-    $celular = NULL;
-}
- 
+     // Se não foi setado nenhum valor para variável $id
+     $id = (isset($_GET["id"]) && $_GET["id"] != null) ? $_GET["id"] : "";
+     $nome = NULL;
+     $email = NULL;
+    $profissao = NULL;
+     $bairro = NULL;
+  }
 // Cria a conexão com o banco de dados
 try {
     $conexao = new PDO("mysql:host=localhost;dbname=crud", "root", "");
@@ -32,23 +32,24 @@ try {
 // Bloco If que Salva os dados no Banco - atua como Create e Update
 if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "save" && $nome != "") {
     try {
-        if ($id != "") {
-            $stmt = $conexao->prepare("UPDATE contatos SET nome=?, email=?, celular=? WHERE id = ?");
-            $stmt->bindParam(4, $id);
-        } else {
-            $stmt = $conexao->prepare("INSERT INTO contatos (nome, email, celular) VALUES (?, ?, ?)");
-        }
-        $stmt->bindParam(1, $nome);
-        $stmt->bindParam(2, $email);
-        $stmt->bindParam(3, $celular);
- 
+ if ($id != "") {
+    $stmt = $conexao->prepare("UPDATE profissao SET nome=?, email=?, profissao=?, bairro=? WHERE id = ?");
+    $stmt->bindParam(5, $id);
+} else {
+    $stmt = $conexao->prepare("INSERT INTO profissao (nome, email, profissao, bairro) VALUES (?, ?, ?, ?)");
+}
+$stmt->bindParam(1, $nome);
+$stmt->bindParam(2, $email);
+$stmt->bindParam(3, $profissao);
+$stmt->bindParam(4, $bairro);
         if ($stmt->execute()) {
             if ($stmt->rowCount() > 0) {
                 echo "Dados cadastrados com sucesso!";
                 $id = null;
                 $nome = null;
                 $email = null;
-                $celular = null;
+                $profissao = null;
+                $bairro = null;
             } else {
                 echo "Erro ao tentar efetivar cadastro";
             }
@@ -63,14 +64,15 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "save" && $nome != "") {
 // Bloco if que recupera as informações no formulário, etapa utilizada pelo Update
 if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "upd" && $id != "") {
     try {
-        $stmt = $conexao->prepare("SELECT * FROM contatos WHERE id = ?");
+        $stmt = $conexao->prepare("SELECT * FROM profissao WHERE id = ?");
         $stmt->bindParam(1, $id, PDO::PARAM_INT);
         if ($stmt->execute()) {
             $rs = $stmt->fetch(PDO::FETCH_OBJ);
             $id = $rs->id;
             $nome = $rs->nome;
             $email = $rs->email;
-            $celular = $rs->celular;
+            $profissao = $rs->profissão;
+            $bairro = $rs->bairro;
         } else {
             throw new PDOException("Erro: Não foi possível executar a declaração sql");
         }
@@ -82,7 +84,7 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "upd" && $id != "") {
 // Bloco if utilizado pela etapa Delete
 if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
     try {
-        $stmt = $conexao->prepare("DELETE FROM contatos WHERE id = ?");
+        $stmt = $conexao->prepare("DELETE FROM profissao WHERE id = ?");
         $stmt->bindParam(1, $id, PDO::PARAM_INT);
         if ($stmt->execute()) {
             echo "Registo foi excluído com êxito";
@@ -99,11 +101,16 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
     <html>
         <head>
             <meta charset="UTF-8">
-            <title>Agenda de contatos</title>
+            <title>Agenda de profissão</title>
         </head>
         <body>
+            <center>
+                <table border="" width="1200px" >
+                   
+
+
             <form action="?act=save" method="POST" name="form1" >
-                <h1>Agenda de contatos</h1>
+                <h1>Agenda de profissões</h1>
                 <hr>
                 <input type="hidden" name="id" <?php
                  
@@ -128,14 +135,23 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
                    echo "value=\"{$email}\"";
                }
                ?> />
-               Celular:
-               <input type="text" name="celular" <?php
+               profissao:
+               
+               <input type="text" name="profissão" <?php
  
-               // Preenche o celular no campo celular com um valor "value"
-               if (isset($celular) && $celular != null || $celular != "") {
-                   echo "value=\"{$celular}\"";
+               // Preenche o profissão no campo profissão com um valor "value"
+               if (isset($profissao) && $profissao != null || $profissao != "") {
+                   echo "value=\"{$profissao}\"";
                }
                ?> />
+               bairro:
+               <input type="text" name="bairro" <?php
+
+// Preenche a bairro no campo bairro com um valor "value"
+if (isset($bairro) && $bairro != null || $bairro != "") {
+    echo "value=\"{$bairro}\"";
+}
+?> />
                <input type="submit" value="salvar" />
                <input type="reset" value="Novo" />
                <hr>
@@ -144,27 +160,27 @@ if (isset($_REQUEST["act"]) && $_REQUEST["act"] == "del" && $id != "") {
                 <tr>
                     <th>Nome</th>
                     <th>E-mail</th>
-                    <th>Celular</th>
+                    <th>profissão</th>
+                            <th>bairro</th>
                     <th>Ações</th>
                 </tr>
                 <?php
- 
-                // Bloco que realiza o papel do Read - recupera os dados e apresenta na tela
-                try {
-                    $stmt = $conexao->prepare("SELECT * FROM contatos");
-                    if ($stmt->execute()) {
-                        while ($rs = $stmt->fetch(PDO::FETCH_OBJ)) {
-                            echo "<tr>";
-                            echo "<td>".$rs->nome."</td><td>".$rs->email."</td><td>".$rs->celular
-                                       ."</td><td><center><a href=\"?act=upd&id=".$rs->id."\">[Alterar]</a>"
-                                       ."&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
-                                       ."<a href=\"?act=del&id=".$rs->id."\">[Excluir]</a></center></td>";
-                            echo "</tr>";
-                        }
-                    } else {
-                        echo "Erro: Não foi possível recuperar os dados do banco de dados";
-                    }
-                } catch (PDOException $erro) {
+// Bloco que realiza o papel do Read - recupera os dados e apresenta na tela
+try {
+    $stmt = $conexao->prepare("SELECT * FROM profissao");
+    if ($stmt->execute()) {
+        while ($rs = $stmt->fetch(PDO::FETCH_OBJ)) {
+            echo "<tr>";
+            echo "<td>".$rs->nome."</td><td>".$rs->email."</td><td>".$rs->profissao."</td><td>".$rs->bairro."</td><td><center><a href=\"?act=upd&id=".$rs->id."\">[Alterar]</a>"
+                ."&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;"
+                ."<a href=\"?act=del&id=".$rs->id."\">[Excluir]</a></center></td>";
+            echo "</tr>";
+        }
+    } else {
+        echo "Erro: Não foi possível recuperar os dados do banco de dados";
+    }
+} catch (PDOException $erro) {
+    echo "Erro: ".$erro->getMessage();
                     echo "Erro: ".$erro->getMessage();
                 }
                 ?>
